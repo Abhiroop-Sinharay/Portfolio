@@ -1,0 +1,1176 @@
+        <!doctype html>
+        <html lang="en" class="h-full">
+        <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Sunil Chhetri - Legend of Indian Football</title>
+        <script src="/_sdk/element_sdk.js"></script>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <style>
+            body {
+            box-sizing: border-box;
+            }
+            
+            @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap');
+            
+            * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            }
+           html, body {
+  height: auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+            
+            body {
+  font-family: 'Montserrat', sans-serif;
+  color: #E6EAF0;
+  background: #0B1320;
+}
+
+            
+            #app-wrapper {
+  width: 100%;
+}
+
+            
+          .slider-container {
+  display: block;
+  width: 100%;
+}   
+
+            
+       .slide {
+  width: 100%;
+  min-height: 100vh;
+  padding-top: 120px;
+  padding-bottom: 120px;
+  position: relative;
+  margin-bottom: 160px; /* more breathing room */
+}
+
+/* intentional divider */
+.slide:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  bottom: -80px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 45%;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(255, 215, 0, 0.45),
+    transparent
+  );
+}
+.glass-unified {
+  background: rgba(12, 18, 32, 0.55);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 215, 0, 0.45);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.45);
+}
+
+
+
+            
+            .hero-gradient {
+            background: linear-gradient(135deg, #0a1929 0%, #1a237e 50%, #004d40 100%);
+            transition: background 0.5s ease;
+            }
+            
+            body.light-mode .hero-gradient {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 50%, #90caf9 100%);
+            }
+            
+            .text-gradient {
+            background: linear-gradient(135deg, #ffd700 0%, #ffb300 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            }
+            
+            .glow-effect {
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+            }
+            
+            .stat-card {
+            background: linear-gradient(135deg, rgba(26, 35, 126, 0.8) 0%, rgba(0, 77, 64, 0.8) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            transition: background 0.5s ease;
+            }
+            
+            body.light-mode .stat-card {
+            background: linear-gradient(135deg, rgba(227, 242, 253, 0.9) 0%, rgba(187, 222, 251, 0.9) 100%);
+            color: #000;
+            }
+            
+            .timeline-item {
+            position: relative;
+            padding-left: 40px;
+            border-left: 3px solid #ffd700;
+            }
+            
+            .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 0;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #ffd700;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+            }
+            .glass-card {
+            background: rgba(0,0,0,0.4);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,215,0,0.6);
+            }
+
+            
+            .achievement-card {
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 215, 0, 0.6);
+    backdrop-filter: none;
+    }
+
+            
+            
+            
+            .achievement-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 2px;
+            background: linear-gradient(135deg, #ffd700, #ffb300);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+            }
+            
+            .achievement-card:hover::before {
+            opacity: 1;
+            }
+            
+            .gallery-item {
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            }
+            
+            .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+            }
+            
+            .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+            }
+            
+            .nav-link {
+            position: relative;
+            transition: color 0.3s;
+            cursor: pointer;
+            }
+            
+            .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #ffd700;
+            transition: width 0.3s;
+            }
+            
+            .nav-link:hover::after,
+            .nav-link.active::after {
+            width: 100%;
+            }
+            
+            .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            }
+            
+            .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            }
+            
+            .modal-content {
+            background: linear-gradient(135deg, #1a237e 0%, #004d40 100%);
+            margin: auto;
+            padding: 40px;
+            border: 2px solid #ffd700;
+            width: 90%;
+            max-width: 800px;
+            border-radius: 20px;
+            position: relative;
+            animation: modalSlideIn 0.3s ease-out;
+            transition: background 0.5s ease;
+            }
+            
+            body.light-mode .modal-content {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            color: #000;
+            }
+            
+            @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            }
+            
+            .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: #ffd700;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s;
+            }
+            
+            .close-modal:hover {
+            color: #fff;
+            }
+            
+            
+            
+            @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            }
+            
+            .fade-in-up {
+            animation: fadeInUp 0.8s ease-out;
+            }
+            
+            .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #1a237e 0%, #004d40 100%);
+            color: #ffd700;
+            padding: 20px 30px;
+            border-radius: 10px;
+            border: 2px solid #ffd700;
+            display: none;
+            z-index: 1000;
+            animation: slideInRight 0.3s ease-out;
+            }
+            
+            .toast.show {
+            display: block;
+            }
+            
+            @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+            }
+            
+            .slide-indicator {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+            display: flex;
+            gap: 10px;
+            }
+            
+            .slide-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 215, 0, 0.3);
+            border: 2px solid #ffd700;
+            cursor: pointer;
+            transition: all 0.3s;
+            }
+            
+            .slide-dot.active {
+            background: #ffd700;
+            transform: scale(1.3);
+            }
+        </style>
+        <style>@view-transition { navigation: auto; }</style>
+        <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+        </head>
+        <body class="h-full">
+        <div id="app-wrapper" class="w-full min-h-screen" style="background:#0B1320;color:#E6EAF0;"><!-- Navigation -->
+        <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-gray-900 bg-opacity-95 backdrop-blur-md border-b border-gray-800 transition-all duration-500">
+            <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold text-gradient cursor-pointer" onclick="goToSlide(0)">
+            SC11
+            </div>
+            <div class="hidden md:flex space-x-8"><span class="nav-link text-white hover:text-yellow-400 active" onclick="goToSlide(0)">Home</span> <span class="nav-link text-white hover:text-yellow-400" onclick="goToSlide(1)">Stats</span> <span class="nav-link text-white hover:text-yellow-400" onclick="goToSlide(2)">Journey</span> <span class="nav-link text-white hover:text-yellow-400" onclick="goToSlide(3)">Achievements</span> <span class="nav-link text-white hover:text-yellow-400" onclick="goToSlide(4)">Gallery</span> <span class="nav-link text-white hover:text-yellow-400" onclick="goToSlide(5)">Legacy</span> <span class="nav-link text-white hover:text-yellow-400" onclick="goToSlide(6)">Connect</span>
+            </div><button id="mobile-menu-btn" class="md:hidden text-yellow-400 text-2xl">☰</button>
+            </div>
+            <div id="mobile-menu" class="hidden md:hidden bg-gray-800 border-t border-gray-700"><span class="block px-6 py-3 text-white hover:bg-gray-700 cursor-pointer" onclick="goToSlide(0)">Home</span> <span class="block px-6 py-3 text-white hover:bg-gray-700 cursor-pointer" onclick="goToSlide(1)">Stats</span> <span class="block px-6 py-3 text-white hover:bg-gray-700 cursor-pointer" onclick="goToSlide(2)">Journey</span> <span class="block px-6 py-3 text-white hover:bg-gray-700 cursor-pointer" onclick="goToSlide(3)">Achievements</span> <span class="block px-6 py-3 text-white hover:bg-gray-700 cursor-pointer" onclick="goToSlide(4)">Gallery</span> <span class="block px-6 py-3 text-white hover:bg-gray-700 cursor-pointer" onclick="goToSlide(5)">Legacy</span> <span class="block px-6 py-3 text-white hover:bg-gray-700 cursor-pointer" onclick="goToSlide(6)">Connect</span>
+            </div>
+        </nav><!-- Theme Toggle -->
+        <div class="theme-toggle" id="theme-toggle" title="Toggle Light/Dark Mode"><span id="theme-icon" class="text-2xl">🌙</span>
+        </div><!-- Language Toggle -->
+        <div class="lang-toggle" id="lang-toggle"><span id="lang-text">हिंदी</span>
+        </div><!-- Slide Indicators -->
+        <div class="slide-indicator">
+            <div class="slide-dot active" onclick="goToSlide(0)"></div>
+            <div class="slide-dot" onclick="goToSlide(1)"></div>
+            <div class="slide-dot" onclick="goToSlide(2)"></div>
+            <div class="slide-dot" onclick="goToSlide(3)"></div>
+            <div class="slide-dot" onclick="goToSlide(4)"></div>
+            <div class="slide-dot" onclick="goToSlide(5)"></div>
+            <div class="slide-dot" onclick="goToSlide(6)"></div>
+        </div><!-- Slider Container -->
+        <div class="slider-container" id="slider"><!-- Slide 1: Hero -->
+    <div class="slide relative flex items-center justify-center text-center overflow-hidden">
+
+    <!-- Background Video -->
+    <iframe
+    class="absolute inset-0 w-full h-full scale-125 pointer-events-none"
+    src="https://www.youtube-nocookie.com/embed/i-cZ_EhMy2c?autoplay=1&mute=1&loop=1&playlist=i-cZ_EhMy2c&controls=0&showinfo=0&modestbranding=1&rel=0&playsinline=1&fs=0"
+    frameborder="0"
+    allow="autoplay; fullscreen"
+    ></iframe>
+
+
+
+    <!-- Dark overlay -->
+    <div class="absolute inset-0 bg-black/60"></div>
+
+    <!-- Hero Content -->
+    <div class="container mx-auto px-6 py-32 relative z-10">
+        <div class="fade-in-up">
+        <h1 id="hero-title"
+            class="text-6xl md:text-8xl font-black mb-6 text-gradient"
+            style="font-family: 'Playfair Display', serif;">
+            Sunil Chhetri
+        </h1>
+
+        <p id="hero-subtitle"
+            class="text-xl md:text-3xl mb-12 text-gray-300 font-light">
+            Captain. Leader. Legend of Indian Football.
+        </p>
+
+        <div class="flex flex-col md:flex-row gap-6 justify-center items-center">
+            <button
+            onclick="goToSlide(2)"
+            id="cta-primary"
+            class="bg-gradient-to-r from-yellow-400 to-yellow-600 text-gray-900 px-10 py-4 rounded-full font-bold text-lg hover:scale-105 transition-transform glow-effect">
+            Explore Career
+            </button>
+
+            <button
+            onclick="goToSlide(3)"
+            id="cta-secondary"
+            class="bg-transparent border-2 border-yellow-400 text-yellow-400 px-10 py-4 rounded-full font-bold text-lg hover:bg-yellow-400 hover:text-gray-900 transition-all">
+            View Achievements
+            </button>
+        </div>
+        </div>
+    </div>
+
+    </div>
+    
+    <!-- Slide 2: Stats -->
+            <div class="slide relative flex items-center overflow-hidden">
+                <!-- Stats Background Image -->
+                <div
+                class="absolute inset-0 bg-center bg-no-repeat bg-cover"
+                style="background-image: url(data:image/jpeg;base64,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);">
+                </div>
+                <!-- Dark Overlay -->
+                <div class="absolute inset-0 bg-black/70"></div>
+
+
+            <div class="container mx-auto px-6 py-24 relative z-10">
+            <!-- PLAYER INFORMATION -->
+            <div class="bg-black/40 rounded-2xl p-10 border border-yellow-400/60 mb-10">
+
+
+            <h2 class="text-4xl font-black text-yellow-400 mb-8 text-center">
+            Player Information
+            </h2>
+
+            <div class="grid md:grid-cols-2 gap-8 text-lg text-gray-300">
+            <div class="space-y-3">
+            <p><span class="text-yellow-400 font-semibold">Full Name:</span> Sunil Chhetri</p>
+            <p><span class="text-yellow-400 font-semibold">Date of Birth:</span> 03/08/1984 (41)</p>
+            <p><span class="text-yellow-400 font-semibold">Place of Birth:</span> Secunderabad, India</p>
+            <p><span class="text-yellow-400 font-semibold">Citizenship:</span> India</p>
+            </div>
+
+            <div class="space-y-3">
+            <p><span class="text-yellow-400 font-semibold">Height:</span> 1.70 m</p>
+            <p><span class="text-yellow-400 font-semibold">Position:</span> Centre Forward</p>
+            <p><span class="text-yellow-400 font-semibold">International Caps:</span> 142</p>
+            <p><span class="text-yellow-400 font-semibold">International Goals:</span> 94</p>
+            </div>
+            </div>
+            </div>
+            <!-- STATS QUICK ACCESS -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+
+    <div onclick="openStatModal('career')" 
+        class="bg-black/40 border border-yellow-400/60 rounded-xl p-6 text-center cursor-pointer
+                hover:scale-105 hover:bg-black/50 transition-all">
+        <h3 class="text-yellow-400 font-bold text-lg">Career Milestones</h3>
+        <p class="text-gray-200 text-sm mt-2">Key moments</p>
+    </div>
+
+    <div onclick="openStatModal('club')" 
+        class="bg-black/40 border border-yellow-400/60 rounded-xl p-6 text-center cursor-pointer
+                hover:scale-105 hover:bg-black/50 transition-all">
+        <h3 class="text-yellow-400 font-bold text-lg">Club Career</h3>
+        <p class="text-gray-200 text-sm mt-2">Appearances & goals</p>
+    </div>
+
+    <div onclick="openStatModal('captaincy')" 
+        class="bg-black/40 border border-yellow-400/60 rounded-xl p-6 text-center cursor-pointer
+                hover:scale-105 hover:bg-black/50 transition-all">
+        <h3 class="text-yellow-400 font-bold text-lg">Captaincy</h3>
+        <p class="text-gray-200 text-sm mt-2">Leadership record</p>
+    </div>
+
+    <div onclick="openStatModal('legacy')" 
+        class="bg-black/40 border border-yellow-400/60 rounded-xl p-6 text-center cursor-pointer
+                hover:scale-105 hover:bg-black/50 transition-all">
+        <h3 class="text-yellow-400 font-bold text-lg">Legacy Impact</h3>
+        <p class="text-gray-200 text-sm mt-2">Indian football</p>
+    </div>
+
+    </div>
+    
+
+            </div>
+            </div><!-- Slide 3: Timeline -->
+            <div class="slide relative overflow-hidden">
+                <!-- Timeline Background Image -->
+    <div
+    class="absolute inset-0 bg-center bg-cover"
+    style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlF01U6G2WUnEyDLZLxG_fBUd_b0yBseTOzA&s');">
+    </div>
+
+    <!-- Dark overlay for readability -->
+    <div class="absolute inset-0 bg-black/60"></div>
+
+
+            <div class="container mx-auto px-6 py-24 relative z-10">
+            <h2 id="timeline-heading" class="text-5xl md:text-6xl font-black text-center mb-16 text-gradient">Journey of Excellence</h2>
+            <div class="max-w-4xl mx-auto space-y-12">
+            <div class="timeline-item cursor-pointer hover:translate-x-2 transition-transform" data-milestone="debut">
+                <div class="bg-black/30 rounded-xl p-6 border border-yellow-400/40 transition-colors">
+                <h3 class="text-2xl font-bold text-yellow-400 mb-2">2005 - India Debut</h3>
+                <p style="color:#9AA4B2;">Made his international debut against Pakistan, marking the beginning of a legendary career</p>
+                </div>
+            </div>
+            <div class="timeline-item cursor-pointer hover:translate-x-2 transition-transform" data-milestone="captain">
+                <div class="bg-black/30 rounded-xl p-6 border border-yellow-400/40 transition-colors">
+                <h3 class="text-2xl font-bold text-yellow-400 mb-2">2011 - Captaincy Era Begins</h3>
+                <p style="color:#9AA4B2;">Appointed as captain of the Indian national team, leading with passion and dedication</p>
+                </div>
+            </div>
+            <div class="timeline-item cursor-pointer hover:translate-x-2 transition-transform" data-milestone="record">
+                <div class="bg-black/30 rounded-xl p-6 border border-yellow-400/40 transition-colors">
+                <h3 class="text-2xl font-bold text-yellow-400 mb-2">2021 - All-Time Top Scorer</h3>
+                <p style="color:#9AA4B2;">Became India's all-time leading goal scorer, cementing his legendary status</p>
+                </div>
+            </div>
+            <div class="timeline-item cursor-pointer hover:translate-x-2 transition-transform" data-milestone="awards">
+                <div class="bg-black/30 rounded-xl p-6 border border-yellow-400/40 transition-colors">
+                <h3 class="text-2xl font-bold text-yellow-400 mb-2">Multiple Awards</h3>
+                <p style="color:#9AA4B2;">Arjuna Award, Padma Shri, AIFF Player of the Year (multiple times)</p>
+                </div>
+            </div>
+            <div class="timeline-item cursor-pointer hover:translate-x-2 transition-transform" data-milestone="legacy">
+                <div class="bg-black/30 rounded-xl p-6 border border-yellow-400/40 transition-colors">
+                <h3 class="text-2xl font-bold text-yellow-400 mb-2">2024 - Continuing Legacy</h3>
+                <p style="color:#9AA4B2;">Still inspiring millions and leading Indian football to new heights</p>
+                </div>
+            </div>
+            </div>
+            </div>
+            </div><!-- Slide 4: Achievements -->
+            <div class="slide relative overflow-hidden">
+            <!-- Achievements Background Video -->
+    <!-- Background YouTube Video -->
+    <iframe
+    class="absolute inset-0 w-full h-full scale-125 pointer-events-none"
+    src="https://www.youtube.com/embed/Dsb5endattA?autoplay=1&mute=1&loop=1&playlist=Dsb5endattA&controls=0&showinfo=0&modestbranding=1"
+    frameborder="0"
+    allow="autoplay; fullscreen">
+    </iframe>
+
+    <!-- Dark overlay -->
+    <div class="absolute inset-0 bg-black/60"></div>
+
+
+            <div class="container mx-auto px-6 py-24 relative z-10">
+
+            <h2 id="achievements-heading" class="text-5xl md:text-6xl font-black text-center mb-16 text-gradient">Awards &amp; Records</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="achievement-card rounded-2xl p-8 transform hover:scale-105 transition-transform">
+                <div class="text-yellow-400 text-6xl mb-4">
+                🏅
+                </div>
+                <h3 class="text-2xl font-bold text-yellow-400 mb-3">Arjuna Award</h3>
+                <p style="color:#9AA4B2;">India's prestigious sports award for outstanding achievement</p>
+            </div>
+            <div class="achievement-card rounded-2xl p-8 transform hover:scale-105 transition-transform">
+                <div class="text-yellow-400 text-6xl mb-4">
+                🎖️
+                </div>
+                <h3 class="text-2xl font-bold text-yellow-400 mb-3">Padma Shri</h3>
+                <p style="color:#9AA4B2;">Fourth highest civilian award of the Republic of India</p>
+            </div>
+            <div class="achievement-card rounded-2xl p-8 transform hover:scale-105 transition-transform">
+                <div class="text-yellow-400 text-6xl mb-4">
+                👑
+                </div>
+                <h3 class="text-2xl font-bold text-yellow-400 mb-3">AIFF Player of the Year</h3>
+                <p style="color:#9AA4B2;">Multiple-time winner of India's top football honor</p>
+            </div>
+            <div class="achievement-card rounded-2xl p-8 transform hover:scale-105 transition-transform">
+                <div class="text-yellow-400 text-6xl mb-4">
+                ⚽
+                </div>
+                <h3 class="text-2xl font-bold text-yellow-400 mb-3">Top International Scorer</h3>
+                <p style="color:#9AA4B2;">India's all-time leading goal scorer in international football</p>
+            </div>
+            <div class="achievement-card rounded-2xl p-8 transform hover:scale-105 transition-transform">
+                <div class="text-yellow-400 text-6xl mb-4">
+                🌟
+                </div>
+                <h3 class="text-2xl font-bold text-yellow-400 mb-3">ISL Championships</h3>
+                <p style="color:#9AA4B2;">Multiple championship wins with Bengaluru FC</p>
+            </div>
+            <div class="achievement-card rounded-2xl p-8 transform hover:scale-105 transition-transform">
+                <div class="text-yellow-400 text-6xl mb-4">
+                💪
+                </div>
+                <h3 class="text-2xl font-bold text-yellow-400 mb-3">Longest Serving Captain</h3>
+                <p style="color:#9AA4B2;">India's longest-serving national team captain</p>
+            </div>
+            </div>
+            </div>
+            </div><!-- Slide 5: Gallery -->
+            <div class="slide" style="background:#000000;">
+            <div class="container mx-auto px-6 pt-24 pb-12">
+            <h2 class="text-5xl md:text-6xl font-black text-center mb-16 text-gradient">Gallery</h2>
+            <div class="flex justify-center gap-4 mb-12 flex-wrap"><button class="gallery-filter active bg-yellow-400 text-gray-900 px-6 py-2 rounded-full font-semibold hover:bg-yellow-500 transition-colors" data-filter="all">All</button> <button class="gallery-filter bg-gray-800 text-yellow-400 px-6 py-2 rounded-full font-semibold hover:bg-gray-700 transition-colors" data-filter="international">International</button> <button class="gallery-filter bg-gray-800 text-yellow-400 px-6 py-2 rounded-full font-semibold hover:bg-gray-700 transition-colors" data-filter="club">Club Career</button> <button class="gallery-filter bg-gray-800 text-yellow-400 px-6 py-2 rounded-full font-semibold hover:bg-gray-700 transition-colors" data-filter="training">Training</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="gallery-item rounded-xl overflow-hidden h-64 relative"
+     data-category="international"
+     data-video="https://www.youtube.com/embed/Hn73MsrVS58">
+
+  <!-- Thumbnail -->
+  <img
+    src="https://img.youtube.com/vi/Hn73MsrVS58/hqdefault.jpg"
+    class="w-full h-full object-cover"
+    alt="International Match Moment">
+
+  <!-- Play Button -->
+  <div class="absolute inset-0 flex items-center justify-center">
+    <div class="bg-black/60 text-white text-4xl rounded-full px-6 py-4">
+      ▶
+    </div>
+  </div>
+
+  <!-- Overlay -->
+  <div class="gallery-overlay">
+    <p class="text-white font-semibold">International Match Moment</p>
+  </div>
+</div>
+
+
+            
+            <div class="gallery-item rounded-xl overflow-hidden h-64 relative"
+     data-category="international"
+     data-video="https://www.youtube.com/embed/ZybICAoR4fk">
+
+  <!-- Thumbnail -->
+  <img
+    src="https://img.youtube.com/vi/ZybICAoR4fk/hqdefault.jpg"
+    class="w-full h-full object-cover"
+    alt="Celebrating a Goal">
+
+  <!-- Play Icon -->
+  <div class="absolute inset-0 flex items-center justify-center">
+    <div class="bg-black/60 text-white text-4xl rounded-full px-6 py-4">
+      ▶
+    </div>
+  </div>
+
+  <!-- Overlay Text -->
+  <div class="gallery-overlay">
+    <p class="text-white font-semibold">Celebrating a Goal</p>
+  </div>
+
+</div>
+
+            <div class="gallery-item rounded-xl overflow-hidden h-64 relative"
+     data-category="club"
+     data-video="https://www.youtube.com/embed/tC1mfVprx50">
+
+  <!-- Thumbnail -->
+  <img
+    src="https://img.youtube.com/vi/tC1mfVprx50/hqdefault.jpg"
+    class="w-full h-full object-cover"
+    alt="Club Championship">
+
+  <!-- Play Icon -->
+  <div class="absolute inset-0 flex items-center justify-center">
+    <div class="bg-black/60 text-white text-4xl rounded-full px-6 py-4">
+      ▶
+    </div>
+  </div>
+
+  <!-- Overlay Text -->
+  <div class="gallery-overlay">
+    <p class="text-white font-semibold">Club Championship</p>
+  </div>
+
+</div>
+
+            <div class="gallery-item rounded-xl overflow-hidden h-64 relative"
+     data-category="international"
+     data-video="https://www.youtube.com/embed/q2NOyCLY2qA">
+
+  <!-- Thumbnail -->
+  <img
+    src="https://img.youtube.com/vi/q2NOyCLY2qA/hqdefault.jpg"
+    class="w-full h-full object-cover"
+    alt="Leadership Moment">
+
+  <!-- Play Icon -->
+  <div class="absolute inset-0 flex items-center justify-center">
+    <div class="bg-black/60 text-white text-4xl rounded-full px-6 py-4">
+      ▶
+    </div>
+  </div>
+
+  <!-- Overlay Text -->
+  <div class="gallery-overlay">
+    <p class="text-white font-semibold">Leadership Moment</p>
+  </div>
+
+</div>
+<div class="gallery-item rounded-xl overflow-hidden h-64 relative"
+     data-category="training"
+     data-video="https://www.youtube.com/embed/aKjrgQp-Z5I">
+
+  <!-- Thumbnail -->
+  <img
+    src="https://img.youtube.com/vi/aKjrgQp-Z5I/hqdefault.jpg"
+    class="w-full h-full object-cover"
+    alt="Training Session">
+
+  <!-- Play Icon -->
+  <div class="absolute inset-0 flex items-center justify-center">
+    <div class="bg-black/60 text-white text-4xl rounded-full px-6 py-4">
+      ▶
+    </div>
+  </div>
+
+  <!-- Overlay Text -->
+  <div class="gallery-overlay">
+    <p class="text-white font-semibold">Training Session</p>
+  </div>
+
+</div>
+
+            <div class="gallery-item rounded-xl overflow-hidden h-64 relative"
+     data-category="club"
+     data-video="https://www.youtube.com/embed/tGXis5ZVH40">
+
+  <!-- Thumbnail -->
+  <img
+    src="https://img.youtube.com/vi/tGXis5ZVH40/hqdefault.jpg"
+    class="w-full h-full object-cover"
+    alt="Victory Celebration">
+
+  <!-- Play Icon -->
+  <div class="absolute inset-0 flex items-center justify-center">
+    <div class="bg-black/60 text-white text-4xl rounded-full px-6 py-4">
+      ▶
+    </div>
+  </div>
+
+  <!-- Overlay Text -->
+  <div class="gallery-overlay">
+    <p class="text-white font-semibold">Victory Celebration</p>
+  </div>
+
+</div>
+
+            </div>
+            </div><!-- Slide 6: Legacy -->
+            <div class="slide relative overflow-hidden">
+                <!-- Legacy Background Image -->
+    <div
+    class="absolute inset-0 bg-center bg-cover"
+    style="background-image: url('https://sunilchhetri.in/wp-content/uploads/2025/12/6a37a0391774c379e4a0aa42a521fbac.jpg');">
+    </div>
+    <!-- Dark overlay -->
+    <div class="absolute inset-0 bg-black/60"></div>
+            <div class="container mx-auto px-6 py-24 relative z-10">
+            <h2 id="legacy-heading" class="text-5xl md:text-6xl font-black text-center mb-16 text-gradient">Leadership &amp; Legacy</h2>
+            <div class="max-w-4xl mx-auto">
+            <div class="bg-black/40 backdrop-blur-md rounded-2xl p-12 border border-yellow-400/60 mb-12">
+                <div class="text-yellow-400 text-6xl mb-6 text-center">
+                💬
+                </div>
+                <p id="legacy-quote" class="text-2xl md:text-3xl text-center text-gray-200 italic font-light mb-6">"Every goal, every match is for the nation. The blue jersey is not just a shirt, it's the pride of 1.4 billion Indians."</p>
+                <p class="text-center text-yellow-400 font-semibold text-xl">- Sunil Chhetri</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-black/40 backdrop-blur-md rounded-xl p-8 border border-yellow-400/60">
+                <h3 class="text-2xl font-bold text-yellow-400 mb-4">Captain's Philosophy</h3>
+                <p class="text-gray-300 leading-relaxed">Leading by example, inspiring through dedication, and putting the team before individual glory. Chhetri's captaincy has redefined Indian football leadership.</p>
+                </div>
+                <div class="bg-black/40 backdrop-blur-md rounded-xl p-8 border border-yellow-400/60">
+                <h3 class="text-2xl font-bold text-yellow-400 mb-4">Impact on Indian Football</h3>
+                <p class="text-gray-300 leading-relaxed">Inspiring millions of young footballers across India, elevating the standard of Indian football, and putting India on the global football map.</p>
+                </div>
+            </div>
+            </div>
+            </div>
+            </div><!-- Slide 7: Contact -->
+            <div class="slide" style="background:#000000;">
+            <div class="container mx-auto px-6 py-24">
+            <h2 class="text-5xl md:text-6xl font-black text-center mb-16 text-gradient">Connect &amp; Support</h2>
+            <div class="max-w-2xl mx-auto">
+            <div class="flex justify-center gap-8 mb-12"><a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="text-yellow-400 hover:text-yellow-300 transition-colors transform hover:scale-110">
+                <svg class="w-12 h-12" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                </svg></a> <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="text-yellow-400 hover:text-yellow-300 transition-colors transform hover:scale-110">
+                <svg class="w-12 h-12" fill="currentColor" viewbox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z" />
+                </svg></a>
+            </div>
+            <form id="fan-form" class="bg-gray-800 rounded-2xl p-8 border-2 border-yellow-400">
+                <h3 class="text-2xl font-bold text-yellow-400 mb-6 text-center">Send Your Support</h3>
+                <div class="mb-6"><label for="fan-name" class="block text-gray-300 mb-2 font-semibold">Your Name</label> <input type="text" id="fan-name" class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-yellow-400 transition-colors" required>
+                </div>
+                <div class="mb-6"><label for="fan-message" class="block text-gray-300 mb-2 font-semibold">Your Message</label> <textarea id="fan-message" rows="4" class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-yellow-400 transition-colors" required></textarea>
+                </div><button type="submit" class="w-full bg-gradient-to-r from-yellow-400 to-yellow-600 text-gray-900 py-4 rounded-lg font-bold text-lg hover:scale-105 transition-transform glow-effect">Send Support</button>
+            </form>
+            </div>
+            </div>
+            </div>
+        </div><!-- Modal -->
+        <div id="modal" class="modal">
+            <div class="modal-content"><span class="close-modal">×</span>
+            <h2 id="modal-title" class="text-3xl font-bold text-yellow-400 mb-4"></h2>
+            <p id="modal-description" class="text-gray-300 text-lg leading-relaxed mb-6"></p>
+            <div id="modal-extra" class="text-gray-400"></div>
+            </div>
+        </div>
+        <!-- Video Modal -->
+    <div id="video-modal" class="modal">
+    <div class="modal-content relative">
+        <span id="close-video" class="close-modal">×</span>
+
+        <iframe
+        id="video-frame"
+        class="w-full aspect-video rounded-xl"
+        src=""
+        frameborder="0"
+        allow="autoplay; fullscreen"
+        allowfullscreen>
+        </iframe>
+    </div>
+    </div>
+    <!-- Toast -->
+        <div id="toast" class="toast"></div>
+        </div>
+        <script>
+            const defaultConfig = {
+            hero_title: "Sunil Chhetri",
+            hero_subtitle: "Captain. Leader. Legend of Indian Football.",
+            cta_primary: "Explore Career",
+            cta_secondary: "View Achievements",
+            stats_goals_label: "International Goals",
+            stats_matches_label: "International Matches",
+            stats_captain_label: "Years as Captain",
+            stats_club_label: "Club Appearances",
+            timeline_heading: "Journey of Excellence",
+            achievements_heading: "Awards & Records",
+            legacy_heading: "Leadership & Legacy",
+            legacy_quote: "Every goal, every match is for the nation. The blue jersey is not just a shirt, it's the pride of 1.4 billion Indians.",
+            footer_text: "Inspiring generations of Indian footballers",
+            background_color: "#111827",
+            surface_color: "#1f2937",
+            text_color: "#e5e7eb",
+            primary_action_color: "#ffd700",
+            secondary_action_color: "#1a237e"
+            };
+
+            async function onConfigChange(config) {
+            document.getElementById('hero-title').textContent = config.hero_title || defaultConfig.hero_title;
+            document.getElementById('hero-subtitle').textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+            document.getElementById('cta-primary').textContent = config.cta_primary || defaultConfig.cta_primary;
+            document.getElementById('cta-secondary').textContent = config.cta_secondary || defaultConfig.cta_secondary;
+            document.getElementById('stats-goals-label').textContent = config.stats_goals_label || defaultConfig.stats_goals_label;
+            document.getElementById('stats-matches-label').textContent = config.stats_matches_label || defaultConfig.stats_matches_label;
+            document.getElementById('stats-captain-label').textContent = config.stats_captain_label || defaultConfig.stats_captain_label;
+            document.getElementById('stats-club-label').textContent = config.stats_club_label || defaultConfig.stats_club_label;
+            document.getElementById('timeline-heading').textContent = config.timeline_heading || defaultConfig.timeline_heading;
+            document.getElementById('achievements-heading').textContent = config.achievements_heading || defaultConfig.achievements_heading;
+            document.getElementById('legacy-heading').textContent = config.legacy_heading || defaultConfig.legacy_heading;
+            document.getElementById('legacy-quote').textContent = config.legacy_quote || defaultConfig.legacy_quote;
+            }
+
+            function mapToCapabilities(config) {
+            return {
+                recolorables: [
+                {
+                    get: () => config.background_color || defaultConfig.background_color,
+                    set: (value) => {
+                    config.background_color = value;
+                    if (window.elementSdk) {
+                        window.elementSdk.setConfig({ background_color: value });
+                    }
+                    }
+                },
+                {
+                    get: () => config.surface_color || defaultConfig.surface_color,
+                    set: (value) => {
+                    config.surface_color = value;
+                    if (window.elementSdk) {
+                        window.elementSdk.setConfig({ surface_color: value });
+                    }
+                    }
+                },
+                {
+                    get: () => config.text_color || defaultConfig.text_color,
+                    set: (value) => {
+                    config.text_color = value;
+                    if (window.elementSdk) {
+                        window.elementSdk.setConfig({ text_color: value });
+                    }
+                    }
+                },
+                {
+                    get: () => config.primary_action_color || defaultConfig.primary_action_color,
+                    set: (value) => {
+                    config.primary_action_color = value;
+                    if (window.elementSdk) {
+                        window.elementSdk.setConfig({ primary_action_color: value });
+                    }
+                    }
+                },
+                {
+                    get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+                    set: (value) => {
+                    config.secondary_action_color = value;
+                    if (window.elementSdk) {
+                        window.elementSdk.setConfig({ secondary_action_color: value });
+                    }
+                    }
+                }
+                ],
+                borderables: [],
+                fontEditable: undefined,
+                fontSizeable: undefined
+            };
+            }
+
+            function mapToEditPanelValues(config) {
+            return new Map([
+                ["hero_title", config.hero_title || defaultConfig.hero_title],
+                ["hero_subtitle", config.hero_subtitle || defaultConfig.hero_subtitle],
+                ["cta_primary", config.cta_primary || defaultConfig.cta_primary],
+                ["cta_secondary", config.cta_secondary || defaultConfig.cta_secondary],
+                ["stats_goals_label", config.stats_goals_label || defaultConfig.stats_goals_label],
+                ["stats_matches_label", config.stats_matches_label || defaultConfig.stats_matches_label],
+                ["stats_captain_label", config.stats_captain_label || defaultConfig.stats_captain_label],
+                ["stats_club_label", config.stats_club_label || defaultConfig.stats_club_label],
+                ["timeline_heading", config.timeline_heading || defaultConfig.timeline_heading],
+                ["achievements_heading", config.achievements_heading || defaultConfig.achievements_heading],
+                ["legacy_heading", config.legacy_heading || defaultConfig.legacy_heading],
+                ["legacy_quote", config.legacy_quote || defaultConfig.legacy_quote]
+            ]);
+            }
+
+            if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange,
+                mapToCapabilities,
+                mapToEditPanelValues
+            });
+            }
+
+            // Slider functionality
+            let currentSlide = 0;
+            const totalSlides = 7;
+            const slider = document.getElementById('slider');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const slideDots = document.querySelectorAll('.slide-dot');
+
+            function goToSlide(index) {
+  const slides = document.querySelectorAll('.slide');
+  if (!slides[index]) return;
+
+  slides[index].scrollIntoView({
+    behavior: 'smooth',
+    block: 'start'  
+  });
+
+  currentSlide = index;
+
+  navLinks.forEach((link, i) => {
+    link.classList.toggle('active', i === index);
+  });
+
+  slideDots.forEach((dot, i) => {
+    dot.classList.toggle('active', i === index);
+  });
+
+  document.getElementById('mobile-menu').classList.add('hidden');
+}
+
+
+
+            // Mobile menu toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            });
+            
+            // Animate stats
+            let statsAnimated = false;
+            function animateStats() {
+            if (statsAnimated) return;
+            statsAnimated = true;
+            
+            animateCounter('stat-goals', 94, 2000);
+            animateCounter('stat-matches', 150, 2000);
+            animateCounter('stat-captain', 13, 2000);
+            animateCounter('stat-club', 400, 2000);
+            }
+
+            function animateCounter(id, target, duration) {
+            const element = document.getElementById(id);
+            const start = 0;
+            const increment = target / (duration / 16);
+            let current = start;
+
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                element.textContent = id === 'stat-matches' || id === 'stat-club' ? target + '+' : target;
+                clearInterval(timer);
+                } else {
+                element.textContent = Math.floor(current);
+                }
+            }, 16);
+            }
+
+            // Gallery filtering
+            const galleryFilters = document.querySelectorAll('.gallery-filter');
+            const galleryItems = document.querySelectorAll('.gallery-item');
+
+            galleryFilters.forEach(filter => {
+            filter.addEventListener('click', () => {
+                const category = filter.dataset.filter;
+                
+                galleryFilters.forEach(f => {
+                f.classList.remove('active', 'bg-yellow-400', 'text-gray-900');
+                f.classList.add('bg-gray-800', 'text-yellow-400');
+                });
+                
+                filter.classList.add('active', 'bg-yellow-400', 'text-gray-900');
+                filter.classList.remove('bg-gray-800', 'text-yellow-400');
+
+                galleryItems.forEach(item => {
+                if (category === 'all' || item.dataset.category === category) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+                });
+            });
+            });
+            // ===== VIDEO GALLERY MODAL =====
+    const videoModal = document.getElementById('video-modal');
+    const videoFrame = document.getElementById('video-frame');
+    const closeVideo = document.getElementById('close-video');
+
+    document.addEventListener('click', (e) => {
+    const item = e.target.closest('.gallery-item');
+    if (!item) return;
+
+    const videoUrl = item.dataset.video;
+    if (!videoUrl) return;
+
+    videoFrame.src = videoUrl + "?autoplay=1&rel=0";
+    videoModal.classList.add('active');
+    });
+
+    closeVideo.addEventListener('click', () => {
+    videoModal.classList.remove('active');
+    videoFrame.src = "";
+    });
+
+    videoModal.addEventListener('click', (e) => {
+    if (e.target === videoModal) {
+        videoModal.classList.remove('active');
+        videoFrame.src = "";
+    }
+    });
+
+        function openStatModal(type) {
+        const data = {
+            career: {
+            title: "Career Milestones",
+            description: "From his debut in 2005 to becoming India's all-time top scorer, Sunil Chhetri's career is filled with defining moments that shaped modern Indian football.",
+            extra: "India debut: 2005 | Top scorer: 94 goals"
+            },
+        club: {
+        title: "Club Career",
+        description: "Chhetri has represented top Indian clubs including Mohun Bagan, East Bengal, and Bengaluru FC. He is the all-time leading scorer for Bengaluru FC.",
+        extra: "500+ appearances | 200+ goals"
+        },
+        captaincy: {
+            title: "Captaincy Record",
+            description: "As captain for over a decade, Chhetri led India through its most stable and successful modern era.",
+            extra: "60+ matches as captain"
+        },
+        impact: {
+        title: "Legacy Impact",
+            description: "Chhetri inspired a footballing revival in India, increased national team visibility, and motivated millions of young players.",
+            extra: "Most influential Indian footballer of his generation"
+        }
+        };
+
+        modalTitle.textContent = data[type].title;
+        modalDescription.textContent = data[type].description;
+        modalExtra.textContent = data[type].extra;
+        modal.classList.add('active');
+        }
+
+
+            // Timeline modal
+            const modal = document.getElementById('modal');
+            const modalTitle = document.getElementById('modal-title');
+            const modalDescription = document.getElementById('modal-description');
+            const modalExtra = document.getElementById('modal-extra');
+            const closeModal = document.querySelector('.close-modal');
+
+            const milestones = {
+            debut: {
+                title: "2005 - India Debut",
+                description: "Sunil Chhetri made his international debut for India against Pakistan in 2005. This match marked the beginning of what would become one of the most illustrious careers in Indian football history. His performance immediately showcased his natural talent and determination.",
+                extra: "Match Date: June 12, 2005 | Venue: Quetta, Pakistan"
+            },
+            captain: {
+                title: "2011 - Captaincy Era Begins",
+                description: "In 2011, Chhetri was appointed as the captain of the Indian national team. Under his leadership, Indian football saw unprecedented growth and success. His captaincy style, characterized by leading from the front, has inspired countless players.",
+                extra: "First match as captain saw India win 2-1"
+            },
+            record: {
+                title: "2021 - All-Time Top Scorer",
+                description: "Chhetri became India's all-time leading goal scorer, surpassing previous records and cementing his place in football history. This achievement represents years of dedication, hard work, and an unwavering commitment to excellence.",
+                extra: "Total Goals: 94 and counting"
+            },
+            awards: {
+                title: "Multiple National Awards",
+                description: "Throughout his career, Chhetri has been honored with India's most prestigious awards including the Arjuna Award and Padma Shri. These recognitions highlight not just his sporting achievements but his contribution to Indian sports as a whole.",
+                extra: "Arjuna Award (2011) | Padma Shri (2019)"
+            },
+            legacy: {
+                title: "2024 - Continuing Legacy",
+                description: "Even today, Chhetri continues to inspire millions of young footballers across India. His dedication to the sport, professionalism, and love for the game serve as a beacon for aspiring athletes nationwide.",
+                extra: "Still active and leading Indian football forward"
+            }
+            };
+
+            document.querySelectorAll('.timeline-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const milestone = item.dataset.milestone;
+                const data = milestones[milestone];
+                
+                modalTitle.textContent = data.title;
+                modalDescription.textContent = data.description;
+                modalExtra.textContent = data.extra;
+                
+                modal.classList.add('active');
+            });
+            });
+
+            closeModal.addEventListener('click', () => {
+            modal.classList.remove('active');
+            });
+
+            modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.remove('active');
+            }
+            });
+
+            // Fan form
+            const fanForm = document.getElementById('fan-form');
+            const toast = document.getElementById('toast');
+
+            fanForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('fan-name').value;
+            
+            toast.textContent = `Thank you, ${name}! Your message of support has been received. 💙`;
+            toast.classList.add('show');
+            
+            fanForm.reset();
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 4000);
+            });
+        </script>
+        <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9b3e526997b2a6dc',t:'MTc2NjcyODQ0OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+        </html>
